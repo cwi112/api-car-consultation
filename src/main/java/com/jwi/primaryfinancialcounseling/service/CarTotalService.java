@@ -198,26 +198,36 @@ public class CarTotalService {
 
     public CarInfoDetailResponse getDetail(long carModelId) {
         CarModel carModel = carModelRepository.findById(carModelId).orElseThrow(CMissingDataException::new);
-
+        // 처음에 모델의 원본을 가지고 옴.
         List<Burp> burps = burpRepository.findAllByGrade_CarModel_Id(carModel.getId());
-
+        // 트림들을 가지고 와야 하기 때문에 트림레퍼지토리에 쿼리작성 다가져와 등급으로 올라가서 모델로 올라가고 거기에 Id와 일치하는 데이터를
+        // 불러와
         ArrayList<Double> prices = new ArrayList<>();
+
         burps.forEach(burp -> {
             prices.add(burp.getPrice());
         });
+
 
         prices.sort(Collections.reverseOrder());
 
         Double maxPrice = prices.get(0);
         Double minPrice = prices.get(prices.size() - 1); // 5개씩 보여주는데 총 몇 개인지 알 수 없으니 size 를 넣는다. 0부터 시작하니 -1
         // 마지막의 index 값을 가져오게 된다.
+        /**
+         * Double만 들어가는 배열을 만든다.
+         * 정렬시키고 0번째 데이터를 가져오고 배열의 마지막 4번째 데이터를 가져온다.
+         *
+         */
         List<String> carFuelTypes = new LinkedList<>();
         burps.forEach(burp -> {
             carFuelTypes.add(burp.getFuelType().getName()); // 가솔린,가솔린,디젤,LPG 등등 리스트가 중복되지만 일단 모았음
         }); // List 에서 Set 으로 변환
         Set<String> tempSet = new HashSet<>(carFuelTypes); // 중복값을 제거해주기 위해
         List<String> carFuelTypesResult = new ArrayList<>(tempSet);
-
+        /**
+         * List일 경우 중복값이 생기기 때문에 Set을 통하여 중복값 제거 후 List값으로 주기로 했으니 다시 List로 전환
+         */
         ArrayList<Integer> displacement = new ArrayList<>();
         burps.forEach(burp -> {
             displacement.add(burp.getDisplacement());

@@ -40,13 +40,13 @@ public class CarInfoDetailResponse { // 값은 Response 에서 채워줌
         private final String makeLogoUrl;
         private final CarInfoDetailRangeItem priceItem;
         private final String carType;
-        private final List<String> carFuelTypes;
+        private final List<String> carFuelTypes; // 가솔린,디젤 콤마 제외하고 리스트만 제공
         private final CarInfoDetailRangeItem displacementItem;
         private final CarInfoDetailRangeItem fuelEfficiencyItem;
         private final CarInfoDetailRangeItem personnelCountItem;
 
         public CarInfoDetailResponseBuilder(
-                CarModel carModel,
+                CarModel carModel, // 밑 데이터들은 모두 트림에 있지만 모델 조회 시 해당 데이터가 고정되기 때문에 모델 레코드 필요
                 Double minPrice,
                 Double maxPrice,
                 List<String> carFuelTypes,
