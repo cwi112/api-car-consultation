@@ -27,7 +27,8 @@
 ```
 ***
 #### 참조
-```
+
 자동차 자료 Click > [다음 자동차](https://auto.daum.net/newcar)
-![Image Description] (https://webimage.10x10.co.kr/eventIMG/2022/118925/etcitemban20220623180508.JPEG "미니언즈")
+
+![Image Description](https://webimage.10x10.co.kr/eventIMG/2022/118925/etcitemban20220623180508.JPEG "미니언즈")
 ```
