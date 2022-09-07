@@ -226,7 +226,7 @@ public class CarTotalService {
         displacement.sort(Collections.reverseOrder());
 
         Integer maxDisplacement = displacement.get(0);
-        Integer minDisplacement = displacement.get(displacement.size());
+        Integer minDisplacement = displacement.get(displacement.size() -1);
 
         ArrayList<Double> fuelEfficiency = new ArrayList<>();
         burps.forEach(burp -> {
@@ -236,7 +236,7 @@ public class CarTotalService {
         fuelEfficiency.sort(Collections.reverseOrder());
 
         Double maxFuelEfficiency = fuelEfficiency.get(0);
-        Double minFuelEfficiency = fuelEfficiency.get(fuelEfficiency.size());
+        Double minFuelEfficiency = fuelEfficiency.get(fuelEfficiency.size() -1);
 
         ArrayList<Integer> personnelCount = new ArrayList<>();
         burps.forEach(burp -> {
@@ -246,7 +246,7 @@ public class CarTotalService {
         personnelCount.sort(Collections.reverseOrder());
 
         Integer maxPersonnelCount = personnelCount.get(0);
-        Integer minPersonnelCount = personnelCount.get(personnelCount.size());
+        Integer minPersonnelCount = personnelCount.get(personnelCount.size() -1);
 
         return new CarInfoDetailResponse.CarInfoDetailResponseBuilder(
                 carModel,
